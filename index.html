@@ -11,18 +11,19 @@
             --text-main: #1e293b;
             --text-muted: #64748b;
             --border-color: #e2e8f0;
-            
-            /* Кольори змін */
+
             --work-bg: #dbeafe;
             --work-text: #1e40af;
             --work-border: #93c5fd;
-            
-            /* Звичайний вихідний (будні) */
+
+            --work-pair-bg: #fef3c7;
+            --work-pair-text: #92400e;
+            --work-pair-border: #fcd34d;
+
             --off-bg: #f8fafc;
             --off-text: #475569;
             --off-border: #e2e8f0;
-            
-            /* Вихідний, що припадає на Сб/Нд (золотий вікенд) */
+
             --weekend-off-bg: #dcfce7;
             --weekend-off-text: #166534;
             --weekend-off-border: #86efac;
@@ -43,7 +44,7 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1140px;
             margin: 0 auto;
         }
 
@@ -51,58 +52,69 @@
             background: var(--bg-card);
             padding: 16px 20px;
             border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
             margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .header-top {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
         }
 
-        .controls {
+        .start-bar {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
-        }
-
-        label {
-            font-weight: 600;
             font-size: 0.95rem;
         }
 
-        input[type="date"] {
-            padding: 8px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: var(--text-main);
-            background: #fff;
-            cursor: pointer;
+        .start-bar.hidden {
+            display: none;
+        }
+
+        .start-bar strong {
+            color: var(--work-text);
         }
 
         button {
-            padding: 8px 12px;
+            padding: 8px 14px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             background: #f8fafc;
             color: var(--text-main);
-            font-size: 0.95rem;
-            font-weight: 500;
+            font-size: 0.9rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: background 0.15s;
         }
 
         button:hover {
             background: #e2e8f0;
         }
 
+        button.primary {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        button.primary:hover {
+            background: #1d4ed8;
+        }
+
         .legend {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px 16px;
+            gap: 10px 18px;
             font-size: 0.85rem;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
         }
 
         .legend-item {
@@ -121,7 +133,7 @@
 
         .calendars-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 16px;
         }
 
@@ -129,7 +141,7 @@
             background: var(--bg-card);
             border-radius: 12px;
             padding: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
             display: flex;
             flex-direction: column;
             width: 100%;
@@ -149,19 +161,22 @@
         .month-title {
             font-size: 1.15rem;
             font-weight: 700;
-            text-transform: capitalize;
         }
 
         .month-stats {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
             text-align: right;
-            line-height: 1.35;
+            line-height: 1.4;
         }
 
         .month-stats strong {
             color: var(--work-text);
-            font-size: 0.9rem;
+            font-size: 0.86rem;
+        }
+
+        .month-stats .pair-stat strong {
+            color: var(--work-pair-text);
         }
 
         .weekdays {
@@ -212,6 +227,13 @@
             border-color: var(--work-border);
         }
 
+        .day.work-weekday-pair {
+            background-color: var(--work-pair-bg);
+            color: var(--work-pair-text);
+            border-color: var(--work-pair-border);
+            box-shadow: inset 0 0 0 1px var(--work-pair-border);
+        }
+
         .day.off {
             background-color: var(--off-bg);
             color: var(--off-text);
@@ -240,52 +262,61 @@
         }
 
         .day.before-start {
-            opacity: 0.4;
+            opacity: 0.38;
         }
 
-        @media (max-width: 400px) {
-            body {
-                padding: 10px;
-            }
-            .month-card {
-                padding: 12px;
-            }
-            .weekdays, .days-grid {
-                gap: 3px;
-            }
-            .day {
-                font-size: 0.82rem;
-                border-radius: 6px;
-            }
-            .day-label {
-                font-size: 0.55rem;
-            }
+        .setup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 999;
         }
 
-        @media print {
-            body {
-                background: #fff;
-                padding: 0;
-            }
-            header {
-                box-shadow: none;
-                border: 1px solid #cbd5e1;
-                padding: 12px;
-                margin-bottom: 16px;
-            }
-            button {
-                display: none;
-            }
-            .calendars-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 12px;
-            }
-            .month-card {
-                box-shadow: none;
-                border: 1px solid #cbd5e1;
-                padding: 12px;
-                break-inside: avoid;
-            }
+        .setup-overlay.hidden {
+            display: none;
+        }
+
+        .setup-box {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 24px;
+            width: 100%;
+            max-width: 370px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .setup-box h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .setup-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .setup-box input[type="date"] {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background: #fff;
+        }
+
+        .setup-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 4px;
         }
     </style>
 </head>
@@ -293,15 +324,21 @@
 
 <div class="container">
     <header>
-        <div class="controls">
-            <label for="startDate">Перший робочий день:</label>
-            <input type="date" id="startDate">
-            <button type="button" onclick="window.print()">Друк / PDF</button>
+        <div class="header-top">
+            <div id="startBar" class="start-bar hidden">
+                <span>Перший робочий день: <strong id="startDateText">—</strong></span>
+                <button type="button" id="editDateBtn">Змінити</button>
+            </div>
         </div>
+
         <div class="legend">
             <div class="legend-item">
                 <div class="legend-box" style="background: var(--work-bg); border-color: var(--work-border);"></div>
                 <span>Робоча зміна</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box" style="background: var(--work-pair-bg); border-color: var(--work-pair-border);"></div>
+                <span>Пара змін у будні (Пн–Пт)</span>
             </div>
             <div class="legend-item">
                 <div class="legend-box" style="background: var(--off-bg); border-color: var(--off-border);"></div>
@@ -309,7 +346,7 @@
             </div>
             <div class="legend-item">
                 <div class="legend-box" style="background: var(--weekend-off-bg); border-color: var(--weekend-off-border);"></div>
-                <span>Вихідний у Сб/Нд</span>
+                <span>Вихідний на вікенд</span>
             </div>
         </div>
     </header>
@@ -317,143 +354,195 @@
     <div id="calendars" class="calendars-grid"></div>
 </div>
 
-<script>
-    const startDateInput = document.getElementById('startDate');
-    const calendarsContainer = document.getElementById('calendars');
-    const STORAGE_KEY = 'work_schedule_2_2_start';
+<div id="setupOverlay" class="setup-overlay">
+    <div class="setup-box">
+        <h2>Вкажіть перший робочий день</h2>
+        <p>Після підтвердження вікно закриється і відобразиться графік 2/2 на 3 місяці.</p>
+        <input type="date" id="datePicker">
+        <div class="setup-actions">
+            <button type="button" id="confirmDateBtn" class="primary">Показати календар</button>
+        </div>
+    </div>
+</div>
 
-    const MONTH_NAMES = [
+<script>
+(function () {
+    var MONTHS_TO_SHOW = 3;
+    var MONTH_NAMES = [
         'Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень',
         'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'
     ];
 
-    function formatDateISO(date) {
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+    var startBar = document.getElementById('startBar');
+    var startDateText = document.getElementById('startDateText');
+    var editDateBtn = document.getElementById('editDateBtn');
+    var calendarsEl = document.getElementById('calendars');
+    var setupOverlay = document.getElementById('setupOverlay');
+    var datePicker = document.getElementById('datePicker');
+    var confirmDateBtn = document.getElementById('confirmDateBtn');
+
+    var selectedISO = null;
+
+    function toISO(y, mZeroBased, d) {
+        var mm = String(mZeroBased + 1);
+        if (mm.length < 2) mm = '0' + mm;
+        var dd = String(d);
+        if (dd.length < 2) dd = '0' + dd;
+        return y + '-' + mm + '-' + dd;
     }
 
-    function parseLocalDate(isoStr) {
-        const [y, m, d] = isoStr.split('-').map(Number);
-        return new Date(y, m - 1, d);
+    function parseYMD(iso) {
+        if (!iso) return null;
+        var parts = iso.split('-');
+        if (parts.length !== 3) return null;
+        var y = parseInt(parts[0], 10);
+        var m = parseInt(parts[1], 10) - 1;
+        var d = parseInt(parts[2], 10);
+        if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
+        return { y: y, m: m, d: d };
     }
 
-    function diffDays(dateA, dateB) {
-        const utcA = Date.UTC(dateA.getFullYear(), dateA.getMonth(), dateA.getDate());
-        const utcB = Date.UTC(dateB.getFullYear(), dateB.getMonth(), dateB.getDate());
-        return Math.floor((utcA - utcB) / (1000 * 60 * 60 * 24));
+    function formatUA(ymd) {
+        var dd = String(ymd.d);
+        if (dd.length < 2) dd = '0' + dd;
+        var mm = String(ymd.m + 1);
+        if (mm.length < 2) mm = '0' + mm;
+        return dd + '.' + mm + '.' + ymd.y;
     }
 
-    function renderCalendars(startDateStr) {
-        if (!startDateStr) return;
-        
-        const startDate = parseLocalDate(startDateStr);
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
+    function dayIndexUTC(y, m, d) {
+        return Math.floor(Date.UTC(y, m, d) / 86400000);
+    }
 
-        calendarsContainer.innerHTML = '';
+    function isWeekdayIndex(idx) {
+        var mod = ((idx + 4) % 7 + 7) % 7;
+        return mod >= 1 && mod <= 5;
+    }
 
-        for (let i = 0; i < 3; i++) {
-            const targetMonthDate = new Date(startDate.getFullYear(), startDate.getMonth() + i, 1);
-            const year = targetMonthDate.getFullYear();
-            const month = targetMonthDate.getMonth();
+    function openPicker() {
+        var now = new Date();
+        datePicker.value = selectedISO || toISO(now.getFullYear(), now.getMonth(), now.getDate());
+        setupOverlay.classList.remove('hidden');
+        datePicker.focus();
+    }
 
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-            let firstDayIndex = new Date(year, month, 1).getDay() - 1;
-            if (firstDayIndex < 0) firstDayIndex = 6;
+    function renderSchedule() {
+        var ymd = parseYMD(selectedISO);
+        if (!ymd) return;
 
-            let workShiftsCount = 0;
-            let weekendOffCount = 0;
+        startDateText.textContent = formatUA(ymd);
+        startBar.classList.remove('hidden');
+        setupOverlay.classList.add('hidden');
 
-            const card = document.createElement('div');
+        var startIdx = dayIndexUTC(ymd.y, ymd.m, ymd.d);
+        var now = new Date();
+        var todayIdx = dayIndexUTC(now.getFullYear(), now.getMonth(), now.getDate());
+
+        calendarsEl.innerHTML = '';
+
+        for (var i = 0; i < MONTHS_TO_SHOW; i++) {
+            var totalM = ymd.y * 12 + ymd.m + i;
+            var year = Math.floor(totalM / 12);
+            var month = ((totalM % 12) + 12) % 12;
+
+            var daysCount = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+            var firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay();
+            var emptyCells = (firstDow + 6) % 7;
+
+            var workCount = 0;
+            var weekendOffCount = 0;
+            var pairsCount = 0;
+
+            var card = document.createElement('div');
             card.className = 'month-card';
 
-            const daysGrid = document.createElement('div');
-            daysGrid.className = 'days-grid';
+            var weekdays = document.createElement('div');
+            weekdays.className = 'weekdays';
+            weekdays.innerHTML = '<div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div>';
 
-            for (let empty = 0; empty < firstDayIndex; empty++) {
-                const emptyCell = document.createElement('div');
-                emptyCell.className = 'day empty';
-                daysGrid.appendChild(emptyCell);
+            var grid = document.createElement('div');
+            grid.className = 'days-grid';
+
+            for (var e = 0; e < emptyCells; e++) {
+                var emptyDiv = document.createElement('div');
+                emptyDiv.className = 'day empty';
+                grid.appendChild(emptyDiv);
             }
 
-            for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
-                const currentDate = new Date(year, month, dayNum);
-                const dayOfWeek = currentDate.getDay();
-                const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+            for (var day = 1; day <= daysCount; day++) {
+                var curIdx = dayIndexUTC(year, month, day);
+                var diff = curIdx - startIdx;
+                var cyclePos = ((diff % 4) + 4) % 4;
+                var isWork = cyclePos < 2;
+                var beforeStart = diff < 0;
+                var weekday = isWeekdayIndex(curIdx);
 
-                const delta = diffDays(currentDate, startDate);
-                const cyclePos = ((delta % 4) + 4) % 4;
-                const isWork = cyclePos < 2;
+                var dayDiv = document.createElement('div');
+                dayDiv.className = 'day';
 
-                const dayCell = document.createElement('div');
-                dayCell.className = 'day';
-
-                if (delta < 0) {
-                    dayCell.classList.add('before-start');
+                if (beforeStart) {
+                    dayDiv.classList.add('before-start');
+                }
+                if (curIdx === todayIdx) {
+                    dayDiv.classList.add('today');
                 }
 
-                if (currentDate.getTime() === today.getTime()) {
-                    dayCell.classList.add('today');
-                }
-
-                let statusLabel = '';
+                var subLabel = '';
 
                 if (isWork) {
-                    dayCell.classList.add('work');
-                    statusLabel = 'Роб';
-                    workShiftsCount++;
-                } else if (isWeekend) {
-                    dayCell.classList.add('weekend-off');
-                    statusLabel = 'Вих';
-                    weekendOffCount++;
+                    var firstIdx = cyclePos === 0 ? curIdx : curIdx - 1;
+                    var secondIdx = firstIdx + 1;
+                    var isPairInWeekdays = isWeekdayIndex(firstIdx) && isWeekdayIndex(secondIdx);
+
+                    if (cyclePos === 0 && isPairInWeekdays && firstIdx >= startIdx) {
+                        pairsCount++;
+                    }
+
+                    dayDiv.classList.add(isPairInWeekdays ? 'work-weekday-pair' : 'work');
+                    subLabel = 'Роб';
+                    if (!beforeStart) workCount++;
+                } else if (!weekday) {
+                    dayDiv.classList.add('weekend-off');
+                    subLabel = 'Вих';
+                    if (!beforeStart) weekendOffCount++;
                 } else {
-                    dayCell.classList.add('off');
-                    statusLabel = 'Вих';
+                    dayDiv.classList.add('off');
+                    subLabel = 'Вих';
                 }
 
-                dayCell.innerHTML = `
-                    <span>${dayNum}</span>
-                    <span class="day-label">${statusLabel}</span>
-                `;
-                daysGrid.appendChild(dayCell);
+                dayDiv.innerHTML = '<span>' + day + '</span><span class="day-label">' + subLabel + '</span>';
+                grid.appendChild(dayDiv);
             }
 
-            const header = document.createElement('div');
+            var header = document.createElement('div');
             header.className = 'month-header';
-            header.innerHTML = `
-                <div class="month-title">${MONTH_NAMES[month]} ${year}</div>
-                <div class="month-stats">
-                    Змін: <strong>${workShiftsCount}</strong><br>
-                    Вих. у Сб/Нд: <strong>${weekendOffCount}</strong>
-                </div>
-            `;
-
-            const weekdaysRow = document.createElement('div');
-            weekdaysRow.className = 'weekdays';
-            weekdaysRow.innerHTML = `
-                <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div>
-            `;
+            header.innerHTML =
+                '<div class="month-title">' + MONTH_NAMES[month] + ' ' + year + '</div>' +
+                '<div class="month-stats">' +
+                    'Змін: <strong>' + workCount + '</strong><br>' +
+                    'Вих. на вікенд: <strong>' + weekendOffCount + '</strong><br>' +
+                    '<span class="pair-stat">Пар у будні: <strong>' + pairsCount + '</strong></span>' +
+                '</div>';
 
             card.appendChild(header);
-            card.appendChild(weekdaysRow);
-            card.appendChild(daysGrid);
-            calendarsContainer.appendChild(card);
+            card.appendChild(weekdays);
+            card.appendChild(grid);
+            calendarsEl.appendChild(card);
         }
     }
 
-    const savedDate = localStorage.getItem(STORAGE_KEY);
-    const initialDate = savedDate || formatDateISO(new Date());
-    startDateInput.value = initialDate;
-    renderCalendars(initialDate);
-
-    startDateInput.addEventListener('change', (e) => {
-        if (e.target.value) {
-            localStorage.setItem(STORAGE_KEY, e.target.value);
-            renderCalendars(e.target.value);
-        }
+    confirmDateBtn.addEventListener('click', function () {
+        if (!datePicker.value) return;
+        selectedISO = datePicker.value;
+        renderSchedule();
     });
+
+    editDateBtn.addEventListener('click', function () {
+        openPicker();
+    });
+
+    openPicker();
+})();
 </script>
 
 </body>
