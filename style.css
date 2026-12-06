@@ -52,33 +52,11 @@ header {
     gap: 14px;
 }
 
-.header-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.start-bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 0.95rem;
-}
-
-.start-bar strong {
-    color: var(--work-text);
-}
-
 .legend {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 18px;
     font-size: 0.85rem;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-color);
 }
 
 .legend-item {
