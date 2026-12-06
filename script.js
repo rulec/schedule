@@ -6,7 +6,6 @@
         'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'
     ];
 
-    var startDateText = document.getElementById('startDateText');
     var calendarsEl = document.getElementById('calendars');
 
     function parseYMD(iso) {
@@ -16,12 +15,6 @@
             m: parseInt(parts[1], 10) - 1,
             d: parseInt(parts[2], 10)
         };
-    }
-
-    function formatUA(ymd) {
-        var dd = String(ymd.d).padStart(2, '0');
-        var mm = String(ymd.m + 1).padStart(2, '0');
-        return dd + '.' + mm + '.' + ymd.y;
     }
 
     function dayIndexUTC(y, m, d) {
@@ -35,8 +28,6 @@
 
     function renderSchedule() {
         var ymd = parseYMD(START_DATE_ISO);
-        startDateText.textContent = formatUA(ymd);
-
         var startIdx = dayIndexUTC(ymd.y, ymd.m, ymd.d);
         var now = new Date();
         var todayIdx = dayIndexUTC(now.getFullYear(), now.getMonth(), now.getDate());
