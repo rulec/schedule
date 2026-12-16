@@ -6,7 +6,18 @@
         'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'
     ];
 
+    // Формат "місяць-день" (місяць 0..11)
+    var HOLIDAY_OFF_KEYS = {
+        '0-1': true,   // 1 січня
+        '0-2': true,   // 2 січня
+        '0-3': true,   // 3 січня
+        '11-25': true, // 25 грудня
+        '11-31': true  // 31 грудня
+    };
+
     var calendarsEl = document.getElementById('calendars');
+    var selectedCounterEl = document.getElementById('selected-counter');
+    var selectedDays = new Set();
 
     function parseYMD(iso) {
         var parts = iso.split('-');
@@ -21,10 +32,59 @@
         return Math.floor(Date.UTC(y, m, d) / 86400000);
     }
 
-    function isWeekdayIndex(idx) {
+    function isWeekendIndex(idx) {
         var mod = ((idx + 4) % 7 + 7) % 7;
-        return mod >= 1 && mod <= 5;
+        return mod === 6 || mod === 0; // Сб або Нд
     }
+
+    function isHolidayOff(month, day) {
+        return Boolean(HOLIDAY_OFF_KEYS[month + '-' + day]);
+    }
+
+    function updateSelectedCounter() {
+        if (!selectedCounterEl) return;
+        selectedCounterEl.innerHTML = 'Обрано днів: <strong>' + selectedDays.size + '</strong>';
+    }
+
+    function syncSelectedClasses() {
+        var dayEls = calendarsEl.querySelectorAll('.day[data-day-idx]');
+        for (var i = 0; i < dayEls.length; i++) {
+            var el = dayEls[i];
+            var idx = Number(el.getAttribute('data-day-idx'));
+            if (selectedDays.has(idx)) {
+                el.classList.add('selected');
+            } else {
+                el.classList.remove('selected');
+            }
+        }
+        updateSelectedCounter();
+    }
+
+    function handleDayClick(event) {
+        var target = event.target.closest('.day[data-day-idx]');
+        if (!target) return;
+
+        var dayIdx = Number(target.getAttribute('data-day-idx'));
+        var multiSelect = event.ctrlKey || event.metaKey;
+
+        if (multiSelect) {
+            if (selectedDays.has(dayIdx)) {
+                selectedDays.delete(dayIdx);
+            } else {
+                selectedDays.add(dayIdx);
+            }
+        } else {
+            var wasOnlySelected = selectedDays.size === 1 && selectedDays.has(dayIdx);
+            selectedDays.clear();
+            if (!wasOnlySelected) {
+                selectedDays.add(dayIdx);
+            }
+        }
+
+        syncSelectedClasses();
+    }
+
+    calendarsEl.addEventListener('click', handleDayClick);
 
     function renderSchedule() {
         var ymd = parseYMD(START_DATE_ISO);
@@ -45,10 +105,12 @@
 
             var workCount = 0;
             var weekendOffCount = 0;
-            var pairsCount = 0;
 
             var card = document.createElement('div');
             card.className = 'month-card';
+
+            var header = document.createElement('div');
+            header.className = 'month-header';
 
             var weekdays = document.createElement('div');
             weekdays.className = 'weekdays';
@@ -69,10 +131,12 @@
                 var cyclePos = ((diff % 4) + 4) % 4;
                 var isWork = cyclePos < 2;
                 var beforeStart = diff < 0;
-                var weekday = isWeekdayIndex(curIdx);
+                var isHoliday = isHolidayOff(month, day);
+                var isWeekend = isWeekendIndex(curIdx);
 
                 var dayDiv = document.createElement('div');
                 dayDiv.className = 'day';
+                dayDiv.setAttribute('data-day-idx', String(curIdx));
 
                 if (beforeStart) {
                     dayDiv.classList.add('before-start');
@@ -80,25 +144,20 @@
                 if (curIdx === todayIdx) {
                     dayDiv.classList.add('today');
                 }
+                if (selectedDays.has(curIdx)) {
+                    dayDiv.classList.add('selected');
+                }
 
                 var subLabel = '';
 
-                if (isWork) {
-                    var firstIdx = cyclePos === 0 ? curIdx : curIdx - 1;
-                    var secondIdx = firstIdx + 1;
-                    var isPairInWeekdays = isWeekdayIndex(firstIdx) && isWeekdayIndex(secondIdx);
-
-                    if (cyclePos === 0 && isPairInWeekdays && firstIdx >= startIdx) {
-                        pairsCount++;
-                    }
-
-                    dayDiv.classList.add(isPairInWeekdays ? 'work-weekday-pair' : 'work');
+                if (isHoliday || (!isWork && isWeekend)) {
+                    dayDiv.classList.add('weekend-off');
+                    subLabel = isHoliday ? 'Свят' : 'Вих';
+                    if (!beforeStart) weekendOffCount++;
+                } else if (isWork) {
+                    dayDiv.classList.add('work');
                     subLabel = 'Роб';
                     if (!beforeStart) workCount++;
-                } else if (!weekday) {
-                    dayDiv.classList.add('weekend-off');
-                    subLabel = 'Вих';
-                    if (!beforeStart) weekendOffCount++;
                 } else {
                     dayDiv.classList.add('off');
                     subLabel = 'Вих';
@@ -108,14 +167,11 @@
                 grid.appendChild(dayDiv);
             }
 
-            var header = document.createElement('div');
-            header.className = 'month-header';
             header.innerHTML =
                 '<div class="month-title">' + MONTH_NAMES[month] + ' ' + year + '</div>' +
                 '<div class="month-stats">' +
                     'Змін: <strong>' + workCount + '</strong><br>' +
-                    'Вих. на вікенд: <strong>' + weekendOffCount + '</strong><br>' +
-                    '<span class="pair-stat">Пар у будні: <strong>' + pairsCount + '</strong></span>' +
+                    'Вих. (вікенд/свята): <strong>' + weekendOffCount + '</strong>' +
                 '</div>';
 
             card.appendChild(header);
@@ -123,6 +179,8 @@
             card.appendChild(grid);
             calendarsEl.appendChild(card);
         }
+
+        updateSelectedCounter();
     }
 
     renderSchedule();
