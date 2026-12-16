@@ -10,23 +10,22 @@
 
 <div class="container">
     <header>
-        <div class="legend">
-            <div class="legend-item">
-                <div class="legend-box" style="background: var(--work-bg); border-color: var(--work-border);"></div>
-                <span>Робоча зміна</span>
+        <div class="header-top">
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box" style="background: var(--work-bg); border-color: var(--work-border);"></div>
+                    <span>Робоча зміна</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: var(--off-bg); border-color: var(--off-border);"></div>
+                    <span>Вихідний (будні)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: var(--weekend-off-bg); border-color: var(--weekend-off-border);"></div>
+                    <span>Вихідний (вікенд / свята)</span>
+                </div>
             </div>
-            <div class="legend-item">
-                <div class="legend-box" style="background: var(--work-pair-bg); border-color: var(--work-pair-border);"></div>
-                <span>Пара змін у будні (Пн–Пт)</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-box" style="background: var(--off-bg); border-color: var(--off-border);"></div>
-                <span>Вихідний (будні)</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-box" style="background: var(--weekend-off-bg); border-color: var(--weekend-off-border);"></div>
-                <span>Вихідний на вікенд</span>
-            </div>
+            <div id="selected-counter" class="selected-counter">Обрано днів: <strong>0</strong></div>
         </div>
     </header>
 
